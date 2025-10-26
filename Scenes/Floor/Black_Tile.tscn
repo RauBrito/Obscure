@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsvt766fi2g7x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d465t"]
+size = Vector3(1, 0.001, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn88"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fa742"]
+material = SubResource("StandardMaterial3D_chn88")
+
+[node name="BlackTile" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_d465t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_fa742")

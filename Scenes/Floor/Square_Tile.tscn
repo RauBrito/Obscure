@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://b8x5f62fq31n0"]
+
+[ext_resource type="PackedScene" uid="uid://dtkx2p304e6jy" path="res://Scenes/Floor/White_Tile.tscn" id="1_0kh11"]
+[ext_resource type="PackedScene" uid="uid://bsvt766fi2g7x" path="res://Scenes/Floor/Black_Tile.tscn" id="2_bjohe"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4kglv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4kglv"]
+
+[node name="Square_Tile" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_4kglv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_4kglv")
+
+[node name="White_Tile" parent="." instance=ExtResource("1_0kh11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+
+[node name="BlackTile" parent="." instance=ExtResource("2_bjohe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+
+[node name="White_Tile2" parent="." instance=ExtResource("1_0kh11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+
+[node name="BlackTile2" parent="." instance=ExtResource("2_bjohe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)

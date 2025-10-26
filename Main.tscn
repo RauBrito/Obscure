@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckypfcbm8lftd"]
+
+[ext_resource type="PackedScene" uid="uid://b8x5f62fq31n0" path="res://Scenes/Floor/Square_Tile.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://bsnvo8w07c12e" path="res://Scenes/Ball/Ball.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="3_r0du0"]
+
+[sub_resource type="Environment" id="Environment_uu6xs"]
+background_mode = 1
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_r0du0"]
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_uu6xs")
+camera_attributes = SubResource("CameraAttributesPractical_r0du0")
+
+[node name="Ball" parent="." instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32699, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.952193, 0.305496, 0, -0.305496, 0.952193, 0, 3.27612, 7.98652)
+light_energy = 3.0
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+
+[node name="Square_Tile" parent="Node3D" instance=ExtResource("1_glv2v")]
+
+[node name="Square_Tile2" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Square_Tile3" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Square_Tile4" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Square_Tile5" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="Square_Tile6" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="Square_Tile7" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="Square_Tile8" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Square_Tile9" parent="Node3D" instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25587, 3.79981)
+visible = false
+light_energy = 16.0
+
+[node name="ProtoController" parent="." instance=ExtResource("3_r0du0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.462683, 0.000999928, 4.66611)
+
+[node name="OmniLight3D" parent="ProtoController" index="3"]
+light_energy = 3.0
+light_size = 0.6
+omni_range = 15.0
+
+[editable path="ProtoController"]
